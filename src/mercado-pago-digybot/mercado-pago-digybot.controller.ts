@@ -1,34 +1,125 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseInterceptors,
+  Req,
+  ParseIntPipe,
+  Put,
+} from '@nestjs/common';
 import { MercadoPagoDigybotService } from './mercado-pago-digybot.service';
-import { CreateMercadoPagoDigybotDto } from './dto/create-mercado-pago-digybot.dto';
-import { UpdateMercadoPagoDigybotDto } from './dto/update-mercado-pago-digybot.dto';
+import { CreateMercadoPagoCredentialDto } from './dto/create-mercado-pago-credential.dto';
+import { UpdateMercadoPagoCredentialDto } from './dto/update-mercado-pago-credential.dto';
+import { IsAuthInterceptor } from 'src/utils/is-auth/is-auth.interceptor';
+import { RequestWithUserAndSettings } from 'src/requestTypes';
+import { MercadoPagoDigybotConnectionService } from './mercado-pago-digybot-connection/mercado-pago-digybot-connection.service';
 
+@UseInterceptors(IsAuthInterceptor)
 @Controller('mercado-pago-digybot')
 export class MercadoPagoDigybotController {
-  constructor(private readonly mercadoPagoDigybotService: MercadoPagoDigybotService) {}
+  constructor(
+    private readonly mercadoPagoDigybotService: MercadoPagoDigybotService,
+    private readonly mercadoPagoConnectionService: MercadoPagoDigybotConnectionService,
+  ) {}
 
-  @Post()
-  create(@Body() createMercadoPagoDigybotDto: CreateMercadoPagoDigybotDto) {
-    return this.mercadoPagoDigybotService.create(createMercadoPagoDigybotDto);
+  //#region CRUD Endpoints para credenciales de Mercado Pago
+  // Crear credenciales de Mercado Pago
+  @Post('credentials')
+  async createCredentials(
+    @Body() createMercadoPagoCredentialDto: CreateMercadoPagoCredentialDto,
+    @Req() req,
+  ) {
+    const { id, organizacion, profile } = req.user;
+    createMercadoPagoCredentialDto.organizationId = organizacion;
+
+    return this.mercadoPagoConnectionService.create(createMercadoPagoCredentialDto);
   }
 
-  @Get()
-  findAll() {
-    return this.mercadoPagoDigybotService.findAll();
+  // Obtener una credencial de Mercado Pago por ID
+  @Get('credentials/:id')
+  async findOneCredential(@Param('id', ParseIntPipe) id: number) {
+    return this.mercadoPagoConnectionService.findOne(id);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.mercadoPagoDigybotService.findOne(+id);
+  // Actualizar credenciales de Mercado Pago por ID
+  @Put('credentials/:id')
+  async updateCredentials(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateMercadoPagoCredentialDto: UpdateMercadoPagoCredentialDto,
+  ) {
+    return this.mercadoPagoConnectionService.update(
+      id,
+      updateMercadoPagoCredentialDto,
+    );
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateMercadoPagoDigybotDto: UpdateMercadoPagoDigybotDto) {
-    return this.mercadoPagoDigybotService.update(+id, updateMercadoPagoDigybotDto);
+  // Eliminar credenciales de Mercado Pago por ID
+  @Delete('credentials/:id')
+  async removeCredentials(@Param('id', ParseIntPipe) id: number) {
+    await this.mercadoPagoConnectionService.remove(id);
+    return { message: 'Credenciales de Mercado Pago eliminadas correctamente' };
   }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.mercadoPagoDigybotService.remove(+id);
+  // Listar credenciales de Mercado Pago por organizationId
+  @Get('credentials')
+  async findByOrganization(@Req() req: RequestWithUserAndSettings) {
+    const organizationId = req.user.organizacion;
+    return this.mercadoPagoConnectionService.findByOrganization(
+      organizationId,
+    );
+  }
+  //#endregion
+
+  @Post('create-checkout-link')
+  async createCheckoutLink(
+    @Req() req: RequestWithUserAndSettings,
+    @Body()
+    data: {
+      order: {
+        id: number;
+        total: number;
+        contactId: number;
+        contact: {
+          name: string;
+          email: string;
+          phone: string;
+        };
+      };
+      products: Array<{
+        id: number;
+        productId: number;
+        quantity: number;
+        price: string;
+        currency: string;
+        billingType: 'puntual' | 'recurrente';
+        interval?: 'day' | 'week' | 'month' | 'year';
+        product: {
+          name: string;
+          description: string;
+        };
+      }>;
+    },
+  ): Promise<any> {
+    const orgId = req.user.organizacion;
+    const cleanedPhone = data.order.contact.phone.replace(/\+|\s/g, '');
+
+    const payload = {
+      order: {
+        ...data.order,
+        contact: { ...data.order.contact, phone: cleanedPhone },
+        orgId,
+      },
+      products: data.products,
+    };
+
+    const response = await this.mercadoPagoDigybotService.createCheckoutLinkFromOrder(
+      payload,
+    );
+
+    return response;
   }
 }
