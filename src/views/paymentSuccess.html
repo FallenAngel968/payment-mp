@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digybot</title>
+</head>
+<style>
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .notifications-container {
+    width: 720px;
+    height: auto;
+    font-size: 2rem;
+    line-height: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .flex {
+    display: flex;
+    align-items: center;
+  }
+
+  .flex-shrink-0 {
+    flex-shrink: 0;
+  }
+
+  .success {
+    padding: 1rem;
+    border-radius: 0.375rem;
+    background-color: rgb(240 253 244);
+  }
+
+  .succes-svg {
+    color: rgb(74 222 128);
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .success-prompt-wrap {
+    margin-left: 0.75rem;
+  }
+
+  .success-prompt-heading {
+    font-weight: bold;
+    color: rgb(22 101 52);
+    text-align: center;
+    margin: 0.5rem;
+  }
+
+  .success-prompt-prompt {
+    margin-top: 0.5rem;
+    color: rgb(21 128 61);
+    text-align: center;
+  }
+
+  .success-button-container {
+    display: flex;
+    margin-top: 0.875rem;
+    margin-bottom: -0.375rem;
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+  }
+
+  .success-button-main {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    background-color: #a1dfc2;
+    color: rgb(22 101 52);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: bold;
+    border-radius: 0.375rem;
+    border: none;
+    margin: auto;
+  }
+
+  .success-button-main:hover {
+    background-color: #d1fae5;
+  }
+
+  .success-button-secondary {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    margin-left: 0.75rem;
+    background-color: #cdf5e3;
+    color: #065f46;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    border-radius: 0.375rem;
+    border: none;
+  }
+</style>
+
+<body>
+  <div class="notifications-container">
+    <div class="success">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="succes-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+            aria-hidden="true">
+            <path fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+              clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <div class="success-prompt-wrap">
+          <p id="title" class="success-prompt-heading"></p>
+          <div class="success-prompt-prompt">
+            <p id="body">
+
+            </p>
+          </div>
+          <!-- <div class="success-button-container">
+            <a id="url" type="button" class="success-button-main">
+            </a>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const text = {
+      es: {
+        title: "Pago exitoso",
+        body: "En breve recibiras un mensaje con el número de seguimiento de tu compra.",
+        btn: "Cerrar ventana"
+      },
+      en: {
+        title: "Successful payment",
+        body: "You will shortly receive a message with the tracking number for your purchase.",
+        btn: "Close window"
+      },
+    };
+
+    const lang = navigator.language.split("-")[0];
+    const title = document.getElementById("title");
+    const body = document.getElementById("body");
+    // const url = document.getElementById("url");
+
+    title.innerText = text[lang].title;
+    body.innerText = text[lang].body;
+    // url.innerText = text[lang].btn;
+  </script>
+</body>
+
+</html>
