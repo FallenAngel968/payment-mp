@@ -1,0 +1,203 @@
+{
+  "info": {
+    "_postman_id": "mercado-pago-collection",
+    "name": "Mercado Pago Digybot",
+    "description": "Colección completa de endpoints Mercado Pago",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. LOGIN - Obtener JWT Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["login"]
+        },
+        "description": "Login para obtener JWT token. Guarda el token para usarlo en los otros endpoints."
+      },
+      "response": []
+    },
+    {
+      "name": "2. CREATE CREDENTIAL - Crear Credencial MP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{TOKEN}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mi Mercado Pago\",\n  \"accessToken\": \"APP_USR_1234567890123456\",\n  \"publicKey\": \"APP_USR_PUBLIC_1234567890\",\n  \"webhookDigybot\": \"https://tu-dominio.com/webhook\",\n  \"webhookSign\": \"tu_signature_aqui\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/mercado-pago-digybot/credentials",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["mercado-pago-digybot", "credentials"]
+        },
+        "description": "Crea una nueva credencial de Mercado Pago para tu organización. Requiere JWT token."
+      },
+      "response": []
+    },
+    {
+      "name": "3. LIST CREDENTIALS - Listar Credenciales",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{TOKEN}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/mercado-pago-digybot/credentials",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["mercado-pago-digybot", "credentials"]
+        },
+        "description": "Lista todas las credenciales de Mercado Pago de tu organización."
+      },
+      "response": []
+    },
+    {
+      "name": "4. GET BY ID - Obtener Credencial",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{TOKEN}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/mercado-pago-digybot/credentials/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["mercado-pago-digybot", "credentials", "1"]
+        },
+        "description": "Obtiene los detalles de una credencial específica por ID."
+      },
+      "response": []
+    },
+    {
+      "name": "5. UPDATE CREDENTIAL - Actualizar Credencial",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{TOKEN}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mi Mercado Pago ACTUALIZADO\",\n  \"publicKey\": \"APP_USR_PUBLIC_NUEVO\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/mercado-pago-digybot/credentials/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["mercado-pago-digybot", "credentials", "1"]
+        },
+        "description": "Actualiza los datos de una credencial existente."
+      },
+      "response": []
+    },
+    {
+      "name": "6. DELETE CREDENTIAL - Eliminar Credencial",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{TOKEN}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/mercado-pago-digybot/credentials/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["mercado-pago-digybot", "credentials", "1"]
+        },
+        "description": "Elimina una credencial de Mercado Pago."
+      },
+      "response": []
+    },
+    {
+      "name": "7. CREATE CHECKOUT LINK - Crear Pago",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{TOKEN}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order\": {\n    \"id\": 1,\n    \"total\": 1500,\n    \"contactId\": 101,\n    \"contact\": {\n      \"name\": \"Juan García\",\n      \"email\": \"juan@example.com\",\n      \"phone\": \"+34 900 123 456\"\n    }\n  },\n  \"products\": [\n    {\n      \"id\": 1,\n      \"productId\": 50,\n      \"quantity\": 2,\n      \"price\": \"750\",\n      \"currency\": \"ARS\",\n      \"billingType\": \"puntual\",\n      \"product\": {\n        \"name\": \"Producto Premium\",\n        \"description\": \"Descripción del producto\"\n      }\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/mercado-pago-digybot/create-checkout-link",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["mercado-pago-digybot", "create-checkout-link"]
+        },
+        "description": "Crea un link de checkout de Mercado Pago para procesar un pago de una orden."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}

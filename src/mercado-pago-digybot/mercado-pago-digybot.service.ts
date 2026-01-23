@@ -35,10 +35,7 @@ export class MercadoPagoDigybotService {
   async createCheckoutLink(
     accessToken: string,
     preferences: any,
-  ): Promise<{
-    id: string;
-    initPoint: string;
-  }> {
+  ): Promise<any> {
     mercadopago.configure({
       access_token: accessToken,
     });
@@ -133,13 +130,13 @@ export class MercadoPagoDigybotService {
     const result = await this.createCheckoutLink(accessToken, preferences);
 
     return {
-      checkoutUrl: result.body.init_point,
+      checkoutUrl: result.body?.init_point || result.init_point,
       contactName: data.order.contact.name,
       contactEmail: data.order.contact.email,
       contactId: data.order.contactId,
       orgId: data.order.orgId,
       orderId: data.order.id,
-      mercadoPagoPreferenceId: result.body.id,
+      mercadoPagoPreferenceId: result.body?.id || result.id,
       products: data.products.map((p) => ({
         name: p.product.name,
         description: p.product.description,

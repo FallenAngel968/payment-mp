@@ -68,6 +68,7 @@ export class MercadoPagoDigybotController {
   @Get('credentials')
   async findByOrganization(@Req() req: RequestWithUserAndSettings) {
     const organizationId = req.user.organizacion;
+
     return this.mercadoPagoConnectionService.findByOrganization(
       organizationId,
     );
@@ -105,6 +106,7 @@ export class MercadoPagoDigybotController {
     },
   ): Promise<any> {
     const orgId = req.user.organizacion;
+
     const cleanedPhone = data.order.contact.phone.replace(/\+|\s/g, '');
 
     const payload = {

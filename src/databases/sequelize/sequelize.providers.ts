@@ -74,6 +74,7 @@ import AccountTags from './modelsDigybot/AccountTags';
 import List from './modelsDigybot/List';
 import ListQueue from './modelsDigybot/ListQueue';
 import  Module from './modelsDigybot/Module';
+import MercadoPagoCredential from './modelsDigybot/MercadoPagoCredential';
 
 export const sequelizeProviders = [
   {
@@ -160,7 +161,8 @@ export const sequelizeProviders = [
             AccountTags,
             List,
             ListQueue,
-            Module
+            Module,
+            MercadoPagoCredential
             
           ],
         },
