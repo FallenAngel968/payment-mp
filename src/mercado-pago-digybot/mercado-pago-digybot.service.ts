@@ -3,13 +3,24 @@ import Product from 'src/databases/sequelize/modelsDigybot/Product';
 import ProductVariants from 'src/databases/sequelize/modelsDigybot/ProductVariants';
 import ShoppingOrders from 'src/databases/sequelize/modelsDigybot/ShoppingOrders';
 import MercadoPagoCredential from 'src/databases/sequelize/modelsDigybot/MercadoPagoCredential';
-const mercadopago = require('mercadopago');
+import { MercadoPagoConfig, Preference } from 'mercadopago';
+
 
 @Injectable()
 export class MercadoPagoDigybotService {
-  // TODO: TESTING - Reemplazar con valores reales de Mercado Pago
-  private readonly MERCADO_PAGO_TEST_TOKEN = 'APP_USR-1603678174795679-012118-aba3302861b8b972dd2039027fafe1a1-2570115897';
-  private readonly MERCADO_PAGO_TEST_PUBLIC_KEY = 'APP_USR-5fb5658d-3298-4f3b-82e8-37b5ef0f149f';
+  // ✅ Tokens actualizados - 26/01/2026
+  private readonly MERCADO_PAGO_TEST_TOKEN =
+    'APP_USR-1603678174795679-012118-aba3302861b8b972dd2039027fafe1a1-2570115897';
+  private readonly MERCADO_PAGO_TEST_PUBLIC_KEY =
+    'APP_USR-5fb5658d-3298-4f3b-82e8-37b5ef0f149f';
+
+  private client: MercadoPagoConfig;
+
+  constructor() {
+    this.client = new MercadoPagoConfig({
+      accessToken: this.MERCADO_PAGO_TEST_TOKEN,
+    });
+  }
 
   async getAccessToken(organizationId: number): Promise<string> {
     // TODO: TESTING - Cambiar para buscar en BD cuando tengas credenciales reales
@@ -25,11 +36,12 @@ export class MercadoPagoDigybotService {
     accessToken: string,
     preferences: any,
   ): Promise<any> {
-    mercadopago.configure({
-      access_token: accessToken,
+    const client = new MercadoPagoConfig({
+      accessToken: accessToken,
     });
 
-    return await mercadopago.preferences.create(preferences);
+    const preference = new Preference(client);
+    return await preference.create({ body: preferences });
   }
 
   async createCheckoutLinkFromOrder(data: { 
@@ -84,6 +96,7 @@ export class MercadoPagoDigybotService {
 
     for (const product of data.products) {
       items.push({
+        id: `product-${product.productId}`,
         title: product.product.name,
         description: product.product.description,
         quantity: product.quantity,
@@ -139,10 +152,12 @@ export class MercadoPagoDigybotService {
   }
 
   async getPreferenceInfo(preferenceId: string, accessToken: string): Promise<any> {
-    mercadopago.configure({
-      access_token: accessToken,
+    const client = new MercadoPagoConfig({
+      accessToken: accessToken,
     });
 
-    return await mercadopago.preferences.findById(preferenceId);
+    const preference = new Preference(client);
+    return await preference.get({ id: preferenceId } as any);
+
   }
 }

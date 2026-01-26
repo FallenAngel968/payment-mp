@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Mercado Pago Testing - Digybot",
+    "description": "Endpoints para testing de Mercado Pago sin JWT ni BD",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mercado-pago-test/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["mercado-pago-test", "health"]
+            },
+            "description": "Verifica que el endpoint de testing está activo"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Simple Checkout",
+      "item": [
+        {
+          "name": "Create Simple Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Suscripción Digybot\",\n  \"price\": 99.99,\n  \"email\": \"cliente@example.com\",\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/mercado-pago-test/create-simple-link",
+              "host": ["{{baseUrl}}"],
+              "path": ["mercado-pago-test", "create-simple-link"]
+            },
+            "description": "Crea un checkout con datos mínimos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complete Checkout",
+      "item": [
+        {
+          "name": "Create Complete Checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"title\": \"Producto Premium\",\n      \"description\": \"Suscripción Premium 3 meses\",\n      \"quantity\": 1,\n      \"currency_id\": \"ARS\",\n      \"unit_price\": 299.99\n    }\n  ],\n  \"payer\": {\n    \"name\": \"Juan Pérez García\",\n    \"email\": \"juan.perez@example.com\",\n    \"phone\": \"+54 9 1145268430\"\n  },\n  \"externalReference\": \"order-2026-001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/mercado-pago-test/create-checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["mercado-pago-test", "create-checkout"]
+            },
+            "description": "Crea un checkout con detalles completos"
+          }
+        },
+        {
+          "name": "Create Checkout (Alt)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"title\": \"Pack de 5 Suscripciones\",\n      \"description\": \"Pack anual de 5 usuarios\",\n      \"quantity\": 1,\n      \"currency_id\": \"ARS\",\n      \"unit_price\": 1500.00\n    }\n  ],\n  \"payer\": {\n    \"name\": \"Empresa ABC SRL\",\n    \"email\": \"contacto@empresa.com\"\n  },\n  \"externalReference\": \"enterprise-order-2026-001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/mercado-pago-test/create-checkout-link",
+              "host": ["{{baseUrl}}"],
+              "path": ["mercado-pago-test", "create-checkout-link"]
+            },
+            "description": "Forma alternativa de crear checkout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Preferences",
+      "item": [
+        {
+          "name": "Get Preference Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mercado-pago-test/preference/{{preferenceId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["mercado-pago-test", "preference", "{{preferenceId}}"]
+            },
+            "description": "Obtiene información de una preferencia existente"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Callbacks",
+      "item": [
+        {
+          "name": "Payment Success",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mercado-pago-test/payment-success?preferenceId={{preferenceId}}&paymentId={{paymentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["mercado-pago-test", "payment-success"],
+              "query": [
+                {
+                  "key": "preferenceId",
+                  "value": "{{preferenceId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "paymentId",
+                  "value": "{{paymentId}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Simula un pago exitoso"
+          }
+        },
+        {
+          "name": "Payment Failure",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mercado-pago-test/payment-failure",
+              "host": ["{{baseUrl}}"],
+              "path": ["mercado-pago-test", "payment-failure"]
+            },
+            "description": "Simula un pago rechazado"
+          }
+        },
+        {
+          "name": "Payment Pending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mercado-pago-test/payment-pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["mercado-pago-test", "payment-pending"]
+            },
+            "description": "Simula un pago pendiente"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "preferenceId",
+      "value": "test-preference-1769450038733",
+      "type": "string"
+    },
+    {
+      "key": "paymentId",
+      "value": "payment-123456",
+      "type": "string"
+    }
+  ]
+}
