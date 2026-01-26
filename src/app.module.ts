@@ -18,6 +18,8 @@ import { StripeDigybotModule } from './stripe-digybot/stripe-digybot.module';
 import { WebhookDigybotPaymentsModule } from './webhook-digybot-payments/webhook-digybot-payments.module';
 import { MercadoPagoDigybotModule } from './mercado-pago-digybot/mercado-pago-digybot.module';
 import { MercadoPagoWebhooksModule } from './mercado-pago-webhooks/mercado-pago-webhooks.module';
+import { MercadoPagoTestModule } from './mercado-pago-test/mercado-pago-test.module';
+
 
 @Module({
   imports: [
@@ -39,6 +41,7 @@ import { MercadoPagoWebhooksModule } from './mercado-pago-webhooks/mercado-pago-
     WebhookDigybotPaymentsModule,
     MercadoPagoDigybotModule,
     MercadoPagoWebhooksModule,
+     MercadoPagoTestModule,
   ],
   controllers: [AppController],
   providers: [AppService],
