@@ -7,29 +7,18 @@ const mercadopago = require('mercadopago');
 
 @Injectable()
 export class MercadoPagoDigybotService {
-  private async fetchAccessTokenFromDatabase(
-    organizationId: number,
-  ): Promise<string> {
-    const credential = await MercadoPagoCredential.findOne({
-      where: { organizationId: organizationId },
-      attributes: ['accessToken'],
-    });
-    if (!credential) {
-      throw new Error(
-        `No se encontró credencial de Mercado Pago para la cuenta ${organizationId}`,
-      );
-    }
-    return credential.accessToken;
-  }
+  // TODO: TESTING - Reemplazar con valores reales de Mercado Pago
+  private readonly MERCADO_PAGO_TEST_TOKEN = 'APP_USR-1603678174795679-012118-aba3302861b8b972dd2039027fafe1a1-2570115897';
+  private readonly MERCADO_PAGO_TEST_PUBLIC_KEY = 'APP_USR-5fb5658d-3298-4f3b-82e8-37b5ef0f149f';
 
   async getAccessToken(organizationId: number): Promise<string> {
-    const accessToken = await this.fetchAccessTokenFromDatabase(organizationId);
-    if (!accessToken) {
-      throw new Error(
-        `No se encontró el access token de Mercado Pago para la cuenta ${organizationId}`,
-      );
-    }
-    return accessToken;
+    // TODO: TESTING - Cambiar para buscar en BD cuando tengas credenciales reales
+    return this.MERCADO_PAGO_TEST_TOKEN;
+  }
+
+  async getPublicKey(organizationId: number): Promise<string> {
+    // TODO: TESTING - Cambiar para buscar en BD cuando tengas credenciales reales
+    return this.MERCADO_PAGO_TEST_PUBLIC_KEY;
   }
 
   async createCheckoutLink(
@@ -43,7 +32,7 @@ export class MercadoPagoDigybotService {
     return await mercadopago.preferences.create(preferences);
   }
 
-  async createCheckoutLinkFromOrder(data: {
+  async createCheckoutLinkFromOrder(data: { 
     order: {
       id: number;
       total: number;
