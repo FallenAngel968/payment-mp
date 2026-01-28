@@ -3,33 +3,40 @@ import Product from 'src/databases/sequelize/modelsDigybot/Product';
 import ProductVariants from 'src/databases/sequelize/modelsDigybot/ProductVariants';
 import ShoppingOrders from 'src/databases/sequelize/modelsDigybot/ShoppingOrders';
 import MercadoPagoCredential from 'src/databases/sequelize/modelsDigybot/MercadoPagoCredential';
-const mercadopago = require('mercadopago');
+
+const MercadoPago = require('mercadopago');
 
 @Injectable()
 export class MercadoPagoDigybotService {
-  // TODO: TESTING - Reemplazar con valores reales de Mercado Pago
+  private mercadoPago: any;
+
+  // TODO: TESTING - Solo para pruebas, eliminar cuando haya credenciales reales
   private readonly MERCADO_PAGO_TEST_TOKEN = 'APP_USR-1603678174795679-012118-aba3302861b8b972dd2039027fafe1a1-2570115897';
   private readonly MERCADO_PAGO_TEST_PUBLIC_KEY = 'APP_USR-5fb5658d-3298-4f3b-82e8-37b5ef0f149f';
 
+  constructor() {
+    this.mercadoPago = new MercadoPago();
+  }
+
   async getAccessToken(organizationId: number): Promise<string> {
-    // TODO: TESTING - Cambiar para buscar en BD cuando tengas credenciales reales
+    // TODO: TESTING - Cambiar para buscar en BD cuando haya credenciales reales
     return this.MERCADO_PAGO_TEST_TOKEN;
   }
 
   async getPublicKey(organizationId: number): Promise<string> {
-    // TODO: TESTING - Cambiar para buscar en BD cuando tengas credenciales reales
+    // TODO: TESTING - Cambiar para buscar en BD cuando haya credenciales reales
     return this.MERCADO_PAGO_TEST_PUBLIC_KEY;
   }
-
+  
   async createCheckoutLink(
     accessToken: string,
     preferences: any,
   ): Promise<any> {
-    mercadopago.configure({
+    this.mercadoPago.configure({
       access_token: accessToken,
     });
 
-    return await mercadopago.preferences.create(preferences);
+    return await this.mercadoPago.preferences.create(preferences);
   }
 
   async createCheckoutLinkFromOrder(data: { 
@@ -139,10 +146,10 @@ export class MercadoPagoDigybotService {
   }
 
   async getPreferenceInfo(preferenceId: string, accessToken: string): Promise<any> {
-    mercadopago.configure({
+    this.mercadoPago.configure({
       access_token: accessToken,
     });
 
-    return await mercadopago.preferences.findById(preferenceId);
+    return await this.mercadoPago.preferences.findById(preferenceId);
   }
 }
